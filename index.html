@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ง้อปั่น 💖</title>
+<style>
+  body {
+    text-align: center;
+    font-family: sans-serif;
+    background: linear-gradient(#fff5f7, #ffe6eb);
+    overflow: hidden;
+    padding-top: 120px;
+  }
+
+  h1 {
+    color: #ff4d6d;
+    font-size: 30px;
+  }
+
+  p {
+    color: #555;
+    font-size: 18px;
+  }
+
+  button {
+    font-size: 24px;
+    padding: 15px 40px;
+    margin: 20px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+  }
+
+  #yes { background: #00ff99; }
+  #no { background: #ff4d4d; position: absolute; }
+
+  .heart {
+    position: fixed;
+    bottom: 0;
+    animation: float 4s linear infinite;
+  }
+
+  @keyframes float {
+    0% {transform: translateY(0); opacity:1;}
+    100% {transform: translateY(-800px); opacity:0;}
+  }
+
+  .sticker {
+    position: fixed;
+    font-size: 28px;
+    animation: float 5s linear infinite;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>ปั่นหายโกรธเค้าได้มั้ยคะ 🥺💖</h1>
+<p>เค้าขอโทษจริงๆนะ เค้าจะไม่ทำให้ปั่นเสียใจอีกแล้ว 🥺</p>
+
+<button id="yes" onclick="yesClick()">YES 💚</button>
+<button id="no" onmouseover="moveButton()">NO 😡</button>
+
+<audio autoplay loop>
+  <source src="https://www.myinstants.com/media/sounds/cute.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function yesClick() {
+  document.body.innerHTML = "<h1>เย้ 💖 ปั่นใจดีที่สุดเลย รักปั่นนะ จุ๊บๆ 😘💘</h1><p>เค้าจะดูแลปั่นให้ดีกว่านี้นะ 💕</p>";
+}
+
+function moveButton() {
+  const btn = document.getElementById("no");
+  btn.style.left = Math.random()*window.innerWidth + "px";
+  btn.style.top = Math.random()*window.innerHeight + "px";
+}
+
+// หัวใจลอย
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💖";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(20+Math.random()*20)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),4000);
+},300);
+
+// สติ๊กเกอร์น่ารัก
+let stickers=["🐰","🐻","💖","✨","🥺","💕","🫶"];
+setInterval(()=>{
+  let s=document.createElement("div");
+  s.className="sticker";
+  s.innerHTML=stickers[Math.floor(Math.random()*stickers.length)];
+  s.style.left=Math.random()*100+"vw";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),5000);
+},700);
+</script>
+
+</body>
+</html>
